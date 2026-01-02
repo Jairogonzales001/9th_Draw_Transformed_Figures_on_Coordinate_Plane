@@ -264,6 +264,19 @@ body {
     font-size: 0.75rem;
 }
 
+/* Video Title */
+.video-title {
+    color: #c2410c;
+    margin-bottom: 15px;
+    margin-top: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #fed7aa;
+}
+
+.video-title:first-of-type {
+    margin-top: 0;
+}
+
 /* Video Container */
 .video-container {
     position: relative;
