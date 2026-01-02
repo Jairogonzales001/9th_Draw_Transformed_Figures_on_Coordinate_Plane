@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draw Transformed Figures on Coordinate Plane</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Draw Transformed Figures on Coordinate Plane</h1>
+            <p class="subtitle">Standard: MA.912.GR.2.5</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">0%</span>
+        </div>
+
+        <!-- Phase Navigation -->
+        <div class="phase-nav">
+            <div class="phase-dot active" data-phase="1">1</div>
+            <div class="phase-dot" data-phase="2">2</div>
+            <div class="phase-dot" data-phase="3">3</div>
+            <div class="phase-dot" data-phase="4">4</div>
+            <div class="phase-dot" data-phase="5">5</div>
+        </div>
+
+        <!-- Phase 1: Introduction -->
+        <div class="content-card active" id="phase1">
+            <div class="phase-header">
+                <span class="phase-number">Phase 1</span>
+                <h2>Introduction</h2>
+            </div>
+
+            <div class="objectives-box">
+                <h3>Learning Objectives</h3>
+                <ul>
+                    <li>Graph the image of a figure after a single transformation</li>
+                    <li>Apply two or more transformations to a figure on the coordinate plane</li>
+                    <li>Determine coordinates of vertices after transformation sequences</li>
+                    <li>Verify transformations using coordinate geometry</li>
+                </ul>
+            </div>
+
+            <div class="intro-content">
+                <h3>Why Learn to Draw Transformations?</h3>
+                <p>Understanding how to graph transformed figures on the coordinate plane is essential for:</p>
+                <ul>
+                    <li><strong>Computer Graphics:</strong> Video games and animations use coordinate transformations</li>
+                    <li><strong>Architecture:</strong> Designing symmetrical structures and patterns</li>
+                    <li><strong>Engineering:</strong> Creating precise technical drawings</li>
+                    <li><strong>Art:</strong> Creating tessellations and geometric designs</li>
+                </ul>
+
+                <div class="key-concepts">
+                    <h3>Key Transformation Rules on Coordinate Plane</h3>
+                    <div class="concept-grid">
+                        <div class="concept-item">
+                            <h4>Translation</h4>
+                            <p>(x, y) → (x + a, y + b)</p>
+                            <small>Add a to x, add b to y</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Reflection over x-axis</h4>
+                            <p>(x, y) → (x, -y)</p>
+                            <small>Negate the y-coordinate</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Reflection over y-axis</h4>
+                            <p>(x, y) → (-x, y)</p>
+                            <small>Negate the x-coordinate</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Rotation 90° CCW</h4>
+                            <p>(x, y) → (-y, x)</p>
+                            <small>Swap and negate first</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Rotation 180°</h4>
+                            <p>(x, y) → (-x, -y)</p>
+                            <small>Negate both coordinates</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Rotation 90° CW</h4>
+                            <p>(x, y) → (y, -x)</p>
+                            <small>Swap and negate second</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="printWorksheet()">Print Worksheet</button>
+                <button class="btn btn-primary" onclick="nextPhase()">Continue to Video</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Video -->
+        <div class="content-card" id="phase2">
+            <div class="phase-header">
+                <span class="phase-number">Phase 2</span>
+                <h2>Video Lesson</h2>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/ISH1xy3-l5k"
+                    title="Geometry Reflections and Transformations"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Points from the Video</h3>
+                <ul>
+                    <li>Reflection over x-axis: change sign of y-coordinate</li>
+                    <li>Reflection over y-axis: change sign of x-coordinate</li>
+                    <li>Reflection over origin: change signs of both coordinates</li>
+                    <li>Reflection over y = x: swap the coordinates</li>
+                    <li>Reflection over y = -x: swap and negate both</li>
+                </ul>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevPhase()">Back</button>
+                <button class="btn btn-primary" onclick="nextPhase()">Continue to Practice</button>
+            </div>
+        </div>
+
+        <!-- Phase 3: Guided Practice -->
+        <div class="content-card" id="phase3">
+            <div class="phase-header">
+                <span class="phase-number">Phase 3</span>
+                <h2>Guided Practice</h2>
+            </div>
+
+            <!-- Exercise 1 -->
+            <div class="exercise-container" id="exercise1">
+                <h3>Exercise 1: Single Translation</h3>
+                <div class="problem-statement">
+                    <p>Triangle ABC has vertices A(2, 3), B(5, 3), and C(3, 6).</p>
+                    <p>Translate the triangle 4 units left and 2 units down.</p>
+                </div>
+
+                <div class="step-container visible active" id="ex1-step1">
+                    <p class="step-question"><strong>Step 1:</strong> To translate 4 units left, what do we do to each x-coordinate?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex1('add4')">Add 4</button>
+                        <button class="choice-btn" onclick="checkStep1Ex1('sub4')">Subtract 4</button>
+                    </div>
+                    <div class="result-badge" id="ex1-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step2">
+                    <p class="step-question"><strong>Step 2:</strong> What are the new coordinates of A' after translating A(2, 3)?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex1('wrong1')">A'(6, 5)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex1('correct')">A'(-2, 1)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex1('wrong2')">A'(-2, 5)</button>
+                    </div>
+                    <div class="result-badge" id="ex1-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step3">
+                    <div class="success-message">
+                        <p><strong>Excellent!</strong> The complete transformation:</p>
+                        <p>A(2, 3) → A'(2-4, 3-2) = A'(-2, 1)</p>
+                        <p>B(5, 3) → B'(5-4, 3-2) = B'(1, 1)</p>
+                        <p>C(3, 6) → C'(3-4, 6-2) = C'(-1, 4)</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(1)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div class="exercise-container" id="exercise2" style="display: none;">
+                <h3>Exercise 2: Reflection over the x-axis</h3>
+                <div class="problem-statement">
+                    <p>Rectangle PQRS has vertices P(1, 2), Q(4, 2), R(4, 5), and S(1, 5).</p>
+                    <p>Reflect the rectangle over the x-axis.</p>
+                </div>
+
+                <div class="step-container visible active" id="ex2-step1">
+                    <p class="step-question"><strong>Step 1:</strong> When reflecting over the x-axis, which coordinate changes sign?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex2('x')">x-coordinate</button>
+                        <button class="choice-btn" onclick="checkStep1Ex2('y')">y-coordinate</button>
+                        <button class="choice-btn" onclick="checkStep1Ex2('both')">Both coordinates</button>
+                    </div>
+                    <div class="result-badge" id="ex2-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step2">
+                    <p class="step-question"><strong>Step 2:</strong> What is P' after reflecting P(1, 2) over the x-axis?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex2('wrong1')">P'(-1, 2)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex2('correct')">P'(1, -2)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex2('wrong2')">P'(-1, -2)</button>
+                    </div>
+                    <div class="result-badge" id="ex2-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step3">
+                    <div class="success-message">
+                        <p><strong>Great work!</strong> The complete reflection:</p>
+                        <p>P(1, 2) → P'(1, -2)</p>
+                        <p>Q(4, 2) → Q'(4, -2)</p>
+                        <p>R(4, 5) → R'(4, -5)</p>
+                        <p>S(1, 5) → S'(1, -5)</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(2)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 3 -->
+            <div class="exercise-container" id="exercise3" style="display: none;">
+                <h3>Exercise 3: Rotation 90° Counterclockwise</h3>
+                <div class="problem-statement">
+                    <p>Point M is at (3, 1). Rotate point M 90° counterclockwise about the origin.</p>
+                    <p>Rule: (x, y) → (-y, x)</p>
+                </div>
+
+                <div class="step-container visible active" id="ex3-step1">
+                    <p class="step-question"><strong>Step 1:</strong> Using the rule (x, y) → (-y, x), what is -y when y = 1?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex3('1')">1</button>
+                        <button class="choice-btn" onclick="checkStep1Ex3('-1')">-1</button>
+                    </div>
+                    <div class="result-badge" id="ex3-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step2">
+                    <p class="step-question"><strong>Step 2:</strong> What are the coordinates of M' after 90° CCW rotation?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex3('wrong1')">M'(1, 3)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex3('correct')">M'(-1, 3)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex3('wrong2')">M'(3, -1)</button>
+                    </div>
+                    <div class="result-badge" id="ex3-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step3">
+                    <div class="success-message">
+                        <p><strong>Perfect!</strong> M(3, 1) → M'(-1, 3)</p>
+                        <p>Using (x, y) → (-y, x): (3, 1) → (-1, 3)</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(3)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 4 -->
+            <div class="exercise-container" id="exercise4" style="display: none;">
+                <h3>Exercise 4: Sequence of Transformations</h3>
+                <div class="problem-statement">
+                    <p>Point K is at (2, 4). Apply the following sequence:</p>
+                    <p>1. Reflect over the y-axis</p>
+                    <p>2. Then translate 3 units up</p>
+                </div>
+
+                <div class="step-container visible active" id="ex4-step1">
+                    <p class="step-question"><strong>Step 1:</strong> After reflecting K(2, 4) over the y-axis, what is K'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex4('wrong1')">K'(2, -4)</button>
+                        <button class="choice-btn" onclick="checkStep1Ex4('correct')">K'(-2, 4)</button>
+                        <button class="choice-btn" onclick="checkStep1Ex4('wrong2')">K'(-2, -4)</button>
+                    </div>
+                    <div class="result-badge" id="ex4-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step2">
+                    <p class="step-question"><strong>Step 2:</strong> After translating K'(-2, 4) up 3 units, what is K''?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex4('wrong1')">K''(-2, 1)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex4('correct')">K''(-2, 7)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex4('wrong2')">K''(1, 4)</button>
+                    </div>
+                    <div class="result-badge" id="ex4-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step3">
+                    <div class="success-message">
+                        <p><strong>Excellent!</strong> Complete sequence:</p>
+                        <p>K(2, 4) → K'(-2, 4) → K''(-2, 7)</p>
+                        <p>Reflect over y-axis: negate x</p>
+                        <p>Translate up 3: add 3 to y</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(4)">Complete Guided Practice</button>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevPhase()">Back</button>
+                <button class="btn btn-primary" onclick="nextPhase()" id="phase3Next" disabled>Continue to Independent Practice</button>
+            </div>
+        </div>
+
+        <!-- Phase 4: Independent Practice -->
+        <div class="content-card" id="phase4">
+            <div class="phase-header">
+                <span class="phase-number">Phase 4</span>
+                <h2>Independent Practice</h2>
+            </div>
+
+            <div class="score-display">
+                Score: <span id="independentScore">0</span>/<span id="totalQuestions">10</span>
+            </div>
+
+            <div class="independent-problems">
+                <!-- Problem 1 -->
+                <div class="independent-problem">
+                    <p><strong>1.</strong> Point A(3, 5) is translated 2 units right and 4 units down. What is A'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(1, 'wrong1')">(1, 9)</button>
+                        <button class="choice-btn" onclick="checkIndependent(1, 'correct')">(5, 1)</button>
+                        <button class="choice-btn" onclick="checkIndependent(1, 'wrong2')">(5, 9)</button>
+                    </div>
+                    <span class="result-inline" id="ind1-result"></span>
+                </div>
+
+                <!-- Problem 2 -->
+                <div class="independent-problem">
+                    <p><strong>2.</strong> Point B(-2, 6) is reflected over the x-axis. What is B'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(2, 'wrong1')">(2, 6)</button>
+                        <button class="choice-btn" onclick="checkIndependent(2, 'correct')">(-2, -6)</button>
+                        <button class="choice-btn" onclick="checkIndependent(2, 'wrong2')">(2, -6)</button>
+                    </div>
+                    <span class="result-inline" id="ind2-result"></span>
+                </div>
+
+                <!-- Problem 3 -->
+                <div class="independent-problem">
+                    <p><strong>3.</strong> Point C(4, -3) is reflected over the y-axis. What is C'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(3, 'correct')">(-4, -3)</button>
+                        <button class="choice-btn" onclick="checkIndependent(3, 'wrong1')">(4, 3)</button>
+                        <button class="choice-btn" onclick="checkIndependent(3, 'wrong2')">(-4, 3)</button>
+                    </div>
+                    <span class="result-inline" id="ind3-result"></span>
+                </div>
+
+                <!-- Problem 4 -->
+                <div class="independent-problem">
+                    <p><strong>4.</strong> Point D(1, 2) is rotated 180° about the origin. What is D'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(4, 'wrong1')">(2, 1)</button>
+                        <button class="choice-btn" onclick="checkIndependent(4, 'wrong2')">(-2, -1)</button>
+                        <button class="choice-btn" onclick="checkIndependent(4, 'correct')">(-1, -2)</button>
+                    </div>
+                    <span class="result-inline" id="ind4-result"></span>
+                </div>
+
+                <!-- Problem 5 -->
+                <div class="independent-problem">
+                    <p><strong>5.</strong> Point E(5, 0) is rotated 90° counterclockwise about the origin. What is E'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(5, 'correct')">(0, 5)</button>
+                        <button class="choice-btn" onclick="checkIndependent(5, 'wrong1')">(0, -5)</button>
+                        <button class="choice-btn" onclick="checkIndependent(5, 'wrong2')">(-5, 0)</button>
+                    </div>
+                    <span class="result-inline" id="ind5-result"></span>
+                </div>
+
+                <!-- Problem 6 -->
+                <div class="independent-problem">
+                    <p><strong>6.</strong> Point F(2, 3) is reflected over the line y = x. What is F'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(6, 'wrong1')">(-2, -3)</button>
+                        <button class="choice-btn" onclick="checkIndependent(6, 'correct')">(3, 2)</button>
+                        <button class="choice-btn" onclick="checkIndependent(6, 'wrong2')">(-3, -2)</button>
+                    </div>
+                    <span class="result-inline" id="ind6-result"></span>
+                </div>
+
+                <!-- Problem 7 -->
+                <div class="independent-problem">
+                    <p><strong>7.</strong> Point G(-1, 4) is rotated 90° clockwise about the origin. Using (x,y)→(y,-x), what is G'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(7, 'correct')">(4, 1)</button>
+                        <button class="choice-btn" onclick="checkIndependent(7, 'wrong1')">(-4, -1)</button>
+                        <button class="choice-btn" onclick="checkIndependent(7, 'wrong2')">(-4, 1)</button>
+                    </div>
+                    <span class="result-inline" id="ind7-result"></span>
+                </div>
+
+                <!-- Problem 8 -->
+                <div class="independent-problem">
+                    <p><strong>8.</strong> Point H(3, -2) is first reflected over the x-axis, then translated 5 units left. What is H''?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(8, 'wrong1')">(8, 2)</button>
+                        <button class="choice-btn" onclick="checkIndependent(8, 'wrong2')">(-2, -2)</button>
+                        <button class="choice-btn" onclick="checkIndependent(8, 'correct')">(-2, 2)</button>
+                    </div>
+                    <span class="result-inline" id="ind8-result"></span>
+                </div>
+
+                <!-- Problem 9 -->
+                <div class="independent-problem">
+                    <p><strong>9.</strong> Point J(0, -4) is reflected over the origin. What is J'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(9, 'correct')">(0, 4)</button>
+                        <button class="choice-btn" onclick="checkIndependent(9, 'wrong1')">(4, 0)</button>
+                        <button class="choice-btn" onclick="checkIndependent(9, 'wrong2')">(-4, 0)</button>
+                    </div>
+                    <span class="result-inline" id="ind9-result"></span>
+                </div>
+
+                <!-- Problem 10 -->
+                <div class="independent-problem">
+                    <p><strong>10.</strong> Point K(-3, -1) is first rotated 180° about the origin, then translated 2 units right. What is K''?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(10, 'wrong1')">(1, 1)</button>
+                        <button class="choice-btn" onclick="checkIndependent(10, 'correct')">(5, 1)</button>
+                        <button class="choice-btn" onclick="checkIndependent(10, 'wrong2')">(3, -1)</button>
+                    </div>
+                    <span class="result-inline" id="ind10-result"></span>
+                </div>
+            </div>
+
+            <div class="final-score" id="finalScore" style="display: none;">
+                <h3>Practice Complete!</h3>
+                <p>Your Score: <span id="finalScoreNumber"></span></p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevPhase()">Back</button>
+                <button class="btn btn-primary" onclick="nextPhase()" id="phase4Next" disabled>View Results</button>
+            </div>
+        </div>
+
+        <!-- Phase 5: Completion -->
+        <div class="content-card" id="phase5">
+            <div class="phase-header">
+                <span class="phase-number">Phase 5</span>
+                <h2>Lesson Complete!</h2>
+            </div>
+
+            <div class="completion-content">
+                <div class="trophy-icon">🎯</div>
+                <h3>Congratulations!</h3>
+                <p>You've completed the Draw Transformed Figures on Coordinate Plane lesson.</p>
+
+                <div class="final-results">
+                    <div class="result-item">
+                        <span>Guided Practice:</span>
+                        <span>4/4 Exercises</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Independent Practice:</span>
+                        <span id="finalIndScore">0/10</span>
+                    </div>
+                    <div class="result-item total">
+                        <span>Overall Score:</span>
+                        <span id="overallScore">0/14</span>
+                    </div>
+                </div>
+
+                <div class="key-takeaways">
+                    <h4>Key Takeaways</h4>
+                    <ul>
+                        <li>Translation: (x, y) → (x + a, y + b)</li>
+                        <li>Reflection over x-axis: (x, y) → (x, -y)</li>
+                        <li>Reflection over y-axis: (x, y) → (-x, y)</li>
+                        <li>Rotation 90° CCW: (x, y) → (-y, x)</li>
+                        <li>Rotation 90° CW: (x, y) → (y, -x)</li>
+                        <li>Rotation 180°: (x, y) → (-x, -y)</li>
+                        <li>Reflection over y = x: (x, y) → (y, x)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevPhase()">Back</button>
+                <button class="btn btn-secondary" onclick="printResults()">Print Results</button>
+                <button class="btn btn-primary" onclick="restartLesson()">Restart Lesson</button>
+            </div>
+        </div>
+
+        <!-- Print Results Section (Hidden) -->
+        <div class="print-only" id="printResults">
+            <h1>Draw Transformed Figures on Coordinate Plane - Results</h1>
+            <p><strong>Standard:</strong> MA.912.GR.2.5</p>
+            <h2>Independent Practice Results</h2>
+            <div id="printIndependentResults"></div>
+            <div class="print-summary">
+                <p><strong>Final Score:</strong> <span id="printFinalScore"></span></p>
+                <p><strong>Percentage:</strong> <span id="printPercentage"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

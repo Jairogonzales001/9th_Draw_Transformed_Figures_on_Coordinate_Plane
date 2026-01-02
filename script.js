@@ -1,0 +1,466 @@
+// Draw Transformed Figures on Coordinate Plane
+// Standard: MA.912.GR.2.5
+
+// State management
+let currentPhase = 1;
+let exercisesCompleted = 0;
+let independentScore = 0;
+let independentAnswered = 0;
+const totalIndependent = 10;
+
+// Correct answers for independent practice
+// Answer key:
+// 1: 'correct' - (3,5) translated 2 right, 4 down = (5,1)
+// 2: 'correct' - (-2,6) reflected over x-axis = (-2,-6)
+// 3: 'correct' - (4,-3) reflected over y-axis = (-4,-3)
+// 4: 'correct' - (1,2) rotated 180° = (-1,-2)
+// 5: 'correct' - (5,0) rotated 90° CCW = (0,5)
+// 6: 'correct' - (2,3) reflected over y=x = (3,2)
+// 7: 'correct' - (-1,4) rotated 90° CW using (y,-x) = (4,1)
+// 8: 'correct' - (3,-2) → (3,2) → (-2,2)
+// 9: 'correct' - (0,-4) reflected over origin = (0,4)
+// 10: 'correct' - (-3,-1) → (3,1) → (5,1)
+const independentAnswers = {
+    1: 'correct',
+    2: 'correct',
+    3: 'correct',
+    4: 'correct',
+    5: 'correct',
+    6: 'correct',
+    7: 'correct',
+    8: 'correct',
+    9: 'correct',
+    10: 'correct'
+};
+
+// Problem descriptions for print results
+const problemDescriptions = {
+    1: "A(3,5) translated 2 right, 4 down",
+    2: "B(-2,6) reflected over x-axis",
+    3: "C(4,-3) reflected over y-axis",
+    4: "D(1,2) rotated 180° about origin",
+    5: "E(5,0) rotated 90° CCW about origin",
+    6: "F(2,3) reflected over y = x",
+    7: "G(-1,4) rotated 90° CW about origin",
+    8: "H(3,-2) reflected over x-axis, then translated 5 left",
+    9: "J(0,-4) reflected over origin",
+    10: "K(-3,-1) rotated 180°, then translated 2 right"
+};
+
+// Answer labels for printing
+const answerLabels = {
+    1: { wrong1: '(1, 9)', correct: '(5, 1)', wrong2: '(5, 9)' },
+    2: { wrong1: '(2, 6)', correct: '(-2, -6)', wrong2: '(2, -6)' },
+    3: { correct: '(-4, -3)', wrong1: '(4, 3)', wrong2: '(-4, 3)' },
+    4: { wrong1: '(2, 1)', wrong2: '(-2, -1)', correct: '(-1, -2)' },
+    5: { correct: '(0, 5)', wrong1: '(0, -5)', wrong2: '(-5, 0)' },
+    6: { wrong1: '(-2, -3)', correct: '(3, 2)', wrong2: '(-3, -2)' },
+    7: { correct: '(4, 1)', wrong1: '(-4, -1)', wrong2: '(-4, 1)' },
+    8: { wrong1: '(8, 2)', wrong2: '(-2, -2)', correct: '(-2, 2)' },
+    9: { correct: '(0, 4)', wrong1: '(4, 0)', wrong2: '(-4, 0)' },
+    10: { wrong1: '(1, 1)', correct: '(5, 1)', wrong2: '(3, -1)' }
+};
+
+// Track student answers for printing
+let studentAnswers = {};
+
+// Track which independent problems have been answered
+let answeredProblems = {};
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    updateProgress();
+});
+
+// Navigation functions
+function nextPhase() {
+    if (currentPhase < 5) {
+        document.getElementById(`phase${currentPhase}`).classList.remove('active');
+        document.querySelector(`.phase-dot[data-phase="${currentPhase}"]`).classList.remove('active');
+        document.querySelector(`.phase-dot[data-phase="${currentPhase}"]`).classList.add('completed');
+
+        currentPhase++;
+
+        document.getElementById(`phase${currentPhase}`).classList.add('active');
+        document.querySelector(`.phase-dot[data-phase="${currentPhase}"]`).classList.add('active');
+
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Update final scores when entering phase 5
+        if (currentPhase === 5) {
+            updateFinalScores();
+        }
+    }
+}
+
+function prevPhase() {
+    if (currentPhase > 1) {
+        document.getElementById(`phase${currentPhase}`).classList.remove('active');
+        document.querySelector(`.phase-dot[data-phase="${currentPhase}"]`).classList.remove('active');
+
+        currentPhase--;
+
+        document.getElementById(`phase${currentPhase}`).classList.add('active');
+        document.querySelector(`.phase-dot[data-phase="${currentPhase}"]`).classList.add('active');
+
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+function updateProgress() {
+    const progress = ((currentPhase - 1) / 4) * 100;
+    document.getElementById('progressFill').style.width = `${progress}%`;
+    document.getElementById('progressText').textContent = `${Math.round(progress)}%`;
+}
+
+// ========== Exercise 1: Single Translation ==========
+function checkStep1Ex1(answer) {
+    const result = document.getElementById('ex1-result1');
+    const step1 = document.getElementById('ex1-step1');
+    const step2 = document.getElementById('ex1-step2');
+
+    step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'sub4') {
+        result.textContent = 'Correct! Left means subtract from x.';
+        result.className = 'result-badge correct';
+        step1.classList.add('completed');
+        step1.classList.remove('active');
+        step2.classList.remove('hidden');
+        step2.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Moving LEFT means SUBTRACTING from x!';
+        result.className = 'result-badge incorrect';
+        step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+function checkStep2Ex1(answer) {
+    const result = document.getElementById('ex1-result2');
+    const step2 = document.getElementById('ex1-step2');
+    const step3 = document.getElementById('ex1-step3');
+
+    step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'correct') {
+        result.textContent = 'Correct! A(2,3) → A\'(2-4, 3-2) = A\'(-2, 1)';
+        result.className = 'result-badge correct';
+        step2.classList.add('completed');
+        step2.classList.remove('active');
+        step3.classList.remove('hidden');
+        step3.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Remember: left 4 (subtract 4 from x) and down 2 (subtract 2 from y)';
+        result.className = 'result-badge incorrect';
+        step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+// ========== Exercise 2: Reflection over x-axis ==========
+function checkStep1Ex2(answer) {
+    const result = document.getElementById('ex2-result1');
+    const step1 = document.getElementById('ex2-step1');
+    const step2 = document.getElementById('ex2-step2');
+
+    step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'y') {
+        result.textContent = 'Correct! (x, y) → (x, -y)';
+        result.className = 'result-badge correct';
+        step1.classList.add('completed');
+        step1.classList.remove('active');
+        step2.classList.remove('hidden');
+        step2.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Over x-axis: the y-coordinate changes sign!';
+        result.className = 'result-badge incorrect';
+        step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+function checkStep2Ex2(answer) {
+    const result = document.getElementById('ex2-result2');
+    const step2 = document.getElementById('ex2-step2');
+    const step3 = document.getElementById('ex2-step3');
+
+    step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'correct') {
+        result.textContent = 'Correct! P(1, 2) → P\'(1, -2)';
+        result.className = 'result-badge correct';
+        step2.classList.add('completed');
+        step2.classList.remove('active');
+        step3.classList.remove('hidden');
+        step3.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Only negate the y-coordinate: (1, 2) → (1, -2)';
+        result.className = 'result-badge incorrect';
+        step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+// ========== Exercise 3: Rotation 90° CCW ==========
+function checkStep1Ex3(answer) {
+    const result = document.getElementById('ex3-result1');
+    const step1 = document.getElementById('ex3-step1');
+    const step2 = document.getElementById('ex3-step2');
+
+    step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === '-1') {
+        result.textContent = 'Correct! -y = -(1) = -1';
+        result.className = 'result-badge correct';
+        step1.classList.add('completed');
+        step1.classList.remove('active');
+        step2.classList.remove('hidden');
+        step2.classList.add('visible', 'active');
+    } else {
+        result.textContent = '-y means the negative of y. If y = 1, then -y = -1';
+        result.className = 'result-badge incorrect';
+        step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+function checkStep2Ex3(answer) {
+    const result = document.getElementById('ex3-result2');
+    const step2 = document.getElementById('ex3-step2');
+    const step3 = document.getElementById('ex3-step3');
+
+    step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'correct') {
+        result.textContent = 'Correct! (3, 1) → (-1, 3)';
+        result.className = 'result-badge correct';
+        step2.classList.add('completed');
+        step2.classList.remove('active');
+        step3.classList.remove('hidden');
+        step3.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Use (x,y) → (-y, x): (3, 1) → (-1, 3)';
+        result.className = 'result-badge incorrect';
+        step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+// ========== Exercise 4: Sequence of Transformations ==========
+function checkStep1Ex4(answer) {
+    const result = document.getElementById('ex4-result1');
+    const step1 = document.getElementById('ex4-step1');
+    const step2 = document.getElementById('ex4-step2');
+
+    step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'correct') {
+        result.textContent = 'Correct! Reflection over y-axis: (x,y) → (-x, y)';
+        result.className = 'result-badge correct';
+        step1.classList.add('completed');
+        step1.classList.remove('active');
+        step2.classList.remove('hidden');
+        step2.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Over y-axis: negate x-coordinate. (2,4) → (-2, 4)';
+        result.className = 'result-badge incorrect';
+        step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+function checkStep2Ex4(answer) {
+    const result = document.getElementById('ex4-result2');
+    const step2 = document.getElementById('ex4-step2');
+    const step3 = document.getElementById('ex4-step3');
+
+    step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'correct') {
+        result.textContent = 'Correct! (-2, 4) + (0, 3) = (-2, 7)';
+        result.className = 'result-badge correct';
+        step2.classList.add('completed');
+        step2.classList.remove('active');
+        step3.classList.remove('hidden');
+        step3.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Translate up 3: add 3 to y. (-2, 4+3) = (-2, 7)';
+        result.className = 'result-badge incorrect';
+        step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+// Complete exercise and move to next
+function completeExercise(exerciseNum) {
+    exercisesCompleted++;
+
+    if (exerciseNum < 4) {
+        document.getElementById(`exercise${exerciseNum}`).style.display = 'none';
+        document.getElementById(`exercise${exerciseNum + 1}`).style.display = 'block';
+    } else {
+        // All exercises completed - enable continue button
+        document.getElementById('phase3Next').disabled = false;
+    }
+}
+
+// ========== Independent Practice ==========
+function checkIndependent(problemNum, answer) {
+    // Prevent answering twice
+    if (answeredProblems[problemNum]) return;
+    answeredProblems[problemNum] = true;
+
+    const result = document.getElementById(`ind${problemNum}-result`);
+    const correctAnswer = independentAnswers[problemNum];
+
+    // Disable buttons for this problem
+    const problemDiv = result.closest('.independent-problem');
+    problemDiv.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    studentAnswers[problemNum] = {
+        answer: answerLabels[problemNum][answer],
+        correct: answer === correctAnswer,
+        correctAnswer: answerLabels[problemNum][correctAnswer]
+    };
+
+    if (answer === correctAnswer) {
+        result.textContent = '✓';
+        result.style.color = '#16a34a';
+        independentScore++;
+    } else {
+        result.textContent = '✗';
+        result.style.color = '#dc2626';
+    }
+
+    independentAnswered++;
+
+    // Update score display
+    document.getElementById('independentScore').textContent = independentScore;
+
+    // Check if all problems are completed
+    if (independentAnswered === totalIndependent) {
+        showFinalScore();
+    }
+}
+
+function showFinalScore() {
+    const finalScoreDiv = document.getElementById('finalScore');
+    const finalScoreNumber = document.getElementById('finalScoreNumber');
+
+    finalScoreNumber.textContent = `${independentScore}/${totalIndependent}`;
+    finalScoreDiv.style.display = 'block';
+    document.getElementById('phase4Next').disabled = false;
+}
+
+function updateFinalScores() {
+    document.getElementById('finalIndScore').textContent = `${independentScore}/${totalIndependent}`;
+    const overallScore = 4 + independentScore;
+    document.getElementById('overallScore').textContent = `${overallScore}/14`;
+}
+
+// ========== Print Functions ==========
+function printWorksheet() {
+    document.body.classList.add('printing-worksheet');
+    window.print();
+    document.body.classList.remove('printing-worksheet');
+}
+
+function printResults() {
+    // Populate print results
+    const resultsContainer = document.getElementById('printIndependentResults');
+    resultsContainer.innerHTML = '';
+
+    for (let i = 1; i <= totalIndependent; i++) {
+        const answer = studentAnswers[i];
+        const div = document.createElement('div');
+        div.className = `result-item ${answer && answer.correct ? 'correct' : 'incorrect'}`;
+
+        if (answer) {
+            div.innerHTML = `
+                <span>${i}. ${problemDescriptions[i]}</span>
+                <span>Your answer: ${answer.answer} ${answer.correct ? '✓' : '✗ (Correct: ' + answer.correctAnswer + ')'}</span>
+            `;
+        } else {
+            div.innerHTML = `
+                <span>${i}. ${problemDescriptions[i]}</span>
+                <span>Not answered</span>
+            `;
+        }
+
+        resultsContainer.appendChild(div);
+    }
+
+    const overallScore = 4 + independentScore;
+    const percentage = Math.round((overallScore / 14) * 100);
+
+    document.getElementById('printFinalScore').textContent = `${overallScore}/14`;
+    document.getElementById('printPercentage').textContent = `${percentage}%`;
+
+    document.body.classList.remove('printing-worksheet');
+    window.print();
+}
+
+function restartLesson() {
+    // Reset state
+    currentPhase = 1;
+    exercisesCompleted = 0;
+    independentScore = 0;
+    independentAnswered = 0;
+    studentAnswers = {};
+    answeredProblems = {};
+
+    // Reset UI - phases
+    document.querySelectorAll('.content-card').forEach(card => card.classList.remove('active'));
+    document.getElementById('phase1').classList.add('active');
+
+    // Reset phase dots
+    document.querySelectorAll('.phase-dot').forEach((dot, index) => {
+        dot.classList.remove('active', 'completed');
+        if (index === 0) dot.classList.add('active');
+    });
+
+    // Reset exercises
+    for (let i = 1; i <= 4; i++) {
+        const exercise = document.getElementById(`exercise${i}`);
+        exercise.style.display = i === 1 ? 'block' : 'none';
+
+        // Reset steps
+        for (let j = 1; j <= 3; j++) {
+            const step = document.getElementById(`ex${i}-step${j}`);
+            if (step) {
+                step.classList.remove('completed', 'active');
+                if (j === 1) {
+                    step.classList.remove('hidden');
+                    step.classList.add('visible', 'active');
+                } else {
+                    step.classList.add('hidden');
+                    step.classList.remove('visible');
+                }
+                // Re-enable buttons
+                step.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+            }
+        }
+
+        // Reset result badges
+        const result1 = document.getElementById(`ex${i}-result1`);
+        const result2 = document.getElementById(`ex${i}-result2`);
+        if (result1) { result1.textContent = ''; result1.className = 'result-badge'; }
+        if (result2) { result2.textContent = ''; result2.className = 'result-badge'; }
+    }
+
+    // Reset independent practice
+    for (let i = 1; i <= totalIndependent; i++) {
+        const result = document.getElementById(`ind${i}-result`);
+        const problemDiv = result.closest('.independent-problem');
+
+        result.textContent = '';
+        problemDiv.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+
+    // Reset scores and buttons
+    document.getElementById('independentScore').textContent = '0';
+    document.getElementById('finalScore').style.display = 'none';
+    document.getElementById('phase3Next').disabled = true;
+    document.getElementById('phase4Next').disabled = true;
+
+    // Reset progress
+    updateProgress();
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
