@@ -364,7 +364,7 @@ function checkIndependent(problemNum, answer) {
         result.style.color = '#16a34a';
         independentScore++;
     } else {
-        result.textContent = '✗';
+        result.textContent = `✗ Correct: ${answerLabels[problemNum]['correct']}`;
         result.style.color = '#dc2626';
     }
 
