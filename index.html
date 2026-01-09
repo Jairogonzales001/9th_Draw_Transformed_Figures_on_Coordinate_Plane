@@ -329,7 +329,7 @@
             </div>
 
             <div class="score-display">
-                Score: <span id="independentScore">0</span>/<span id="totalQuestions">10</span>
+                Score: <span id="independentScore">0</span>/<span id="totalQuestions">20</span>
             </div>
 
             <div class="independent-problems">
@@ -442,6 +442,116 @@
                     </div>
                     <span class="result-inline" id="ind10-result"></span>
                 </div>
+
+                <!-- Problem 11 - Multi-step with rotation and reflection -->
+                <div class="independent-problem">
+                    <p><strong>11.</strong> Point L(4, -5) is rotated 90° counterclockwise, then reflected over the x-axis. What is L''?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(11, 'wrong1')">(5, 4)</button>
+                        <button class="choice-btn" onclick="checkIndependent(11, 'correct')">(5, -4)</button>
+                        <button class="choice-btn" onclick="checkIndependent(11, 'wrong2')">(-5, -4)</button>
+                    </div>
+                    <span class="result-inline" id="ind11-result"></span>
+                </div>
+
+                <!-- Problem 12 - Reflection over y=x combined with translation -->
+                <div class="independent-problem">
+                    <p><strong>12.</strong> Point M(-6, 2) is first reflected over y = x, then translated 3 left and 1 up. What is M''?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(12, 'wrong1')">(5, -5)</button>
+                        <button class="choice-btn" onclick="checkIndependent(12, 'wrong2')">(-1, -7)</button>
+                        <button class="choice-btn" onclick="checkIndependent(12, 'correct')">(-1, -5)</button>
+                    </div>
+                    <span class="result-inline" id="ind12-result"></span>
+                </div>
+
+                <!-- Problem 13 - Reverse thinking -->
+                <div class="independent-problem">
+                    <p><strong>13.</strong> A point P was reflected over the y-axis, and the result is P'(7, -3). What were the original coordinates of P?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(13, 'correct')">(-7, -3)</button>
+                        <button class="choice-btn" onclick="checkIndependent(13, 'wrong1')">(7, 3)</button>
+                        <button class="choice-btn" onclick="checkIndependent(13, 'wrong2')">(-7, 3)</button>
+                    </div>
+                    <span class="result-inline" id="ind13-result"></span>
+                </div>
+
+                <!-- Problem 14 - Point on axis rotation -->
+                <div class="independent-problem">
+                    <p><strong>14.</strong> Point Q(0, 5) is rotated 90° clockwise about the origin. What is Q'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(14, 'correct')">(5, 0)</button>
+                        <button class="choice-btn" onclick="checkIndependent(14, 'wrong1')">(-5, 0)</button>
+                        <button class="choice-btn" onclick="checkIndependent(14, 'wrong2')">(0, -5)</button>
+                    </div>
+                    <span class="result-inline" id="ind14-result"></span>
+                </div>
+
+                <!-- Problem 15 - Triple transformation -->
+                <div class="independent-problem">
+                    <p><strong>15.</strong> Point R(2, -4): reflect over x-axis, then rotate 180°, then translate 1 right. What is the final point?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(15, 'wrong1')">(-3, -4)</button>
+                        <button class="choice-btn" onclick="checkIndependent(15, 'correct')">(-1, -4)</button>
+                        <button class="choice-btn" onclick="checkIndependent(15, 'wrong2')">(3, 4)</button>
+                    </div>
+                    <span class="result-inline" id="ind15-result"></span>
+                </div>
+
+                <!-- Problem 16 - Quadrant identification -->
+                <div class="independent-problem">
+                    <p><strong>16.</strong> Point S(-3, 3) is reflected over the line y = x. In which quadrant is S'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(16, 'wrong1')">Quadrant II</button>
+                        <button class="choice-btn" onclick="checkIndependent(16, 'wrong2')">Quadrant III</button>
+                        <button class="choice-btn" onclick="checkIndependent(16, 'correct')">Quadrant IV</button>
+                    </div>
+                    <span class="result-inline" id="ind16-result"></span>
+                </div>
+
+                <!-- Problem 17 - Reverse translation -->
+                <div class="independent-problem">
+                    <p><strong>17.</strong> Point T was translated 4 right and 2 down, resulting in T'(1, 3). What were the original coordinates of T?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(17, 'wrong1')">(5, 1)</button>
+                        <button class="choice-btn" onclick="checkIndependent(17, 'correct')">(-3, 5)</button>
+                        <button class="choice-btn" onclick="checkIndependent(17, 'wrong2')">(-3, 1)</button>
+                    </div>
+                    <span class="result-inline" id="ind17-result"></span>
+                </div>
+
+                <!-- Problem 18 - Special case: point on line y=x -->
+                <div class="independent-problem">
+                    <p><strong>18.</strong> Point U(5, 5) lies on the line y = x. After reflecting over y = x, what are the coordinates of U'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(18, 'wrong1')">(-5, -5)</button>
+                        <button class="choice-btn" onclick="checkIndependent(18, 'correct')">(5, 5)</button>
+                        <button class="choice-btn" onclick="checkIndependent(18, 'wrong2')">(5, -5)</button>
+                    </div>
+                    <span class="result-inline" id="ind18-result"></span>
+                </div>
+
+                <!-- Problem 19 - 270° rotation (equivalent thinking) -->
+                <div class="independent-problem">
+                    <p><strong>19.</strong> Point V(-2, 6) is rotated 270° counterclockwise about the origin. What is V'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(19, 'wrong1')">(-6, -2)</button>
+                        <button class="choice-btn" onclick="checkIndependent(19, 'correct')">(6, 2)</button>
+                        <button class="choice-btn" onclick="checkIndependent(19, 'wrong2')">(-6, 2)</button>
+                    </div>
+                    <span class="result-inline" id="ind19-result"></span>
+                </div>
+
+                <!-- Problem 20 - Triple transformation challenge -->
+                <div class="independent-problem">
+                    <p><strong>20.</strong> Point W(4, 1): rotate 90° CCW, then reflect over y-axis, then translate 2 down. What is the final point?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(20, 'wrong1')">(-1, 2)</button>
+                        <button class="choice-btn" onclick="checkIndependent(20, 'wrong2')">(1, 4)</button>
+                        <button class="choice-btn" onclick="checkIndependent(20, 'correct')">(1, 2)</button>
+                    </div>
+                    <span class="result-inline" id="ind20-result"></span>
+                </div>
             </div>
 
             <div class="final-score" id="finalScore" style="display: none;">
@@ -474,11 +584,11 @@
                     </div>
                     <div class="result-item">
                         <span>Independent Practice:</span>
-                        <span id="finalIndScore">0/10</span>
+                        <span id="finalIndScore">0/20</span>
                     </div>
                     <div class="result-item total">
                         <span>Overall Score:</span>
-                        <span id="overallScore">0/14</span>
+                        <span id="overallScore">0/24</span>
                     </div>
                 </div>
 

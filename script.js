@@ -6,7 +6,7 @@ let currentPhase = 1;
 let exercisesCompleted = 0;
 let independentScore = 0;
 let independentAnswered = 0;
-const totalIndependent = 10;
+const totalIndependent = 20;
 
 // Correct answers for independent practice
 // Answer key:
@@ -20,6 +20,16 @@ const totalIndependent = 10;
 // 8: 'correct' - (3,-2) → (3,2) → (-2,2)
 // 9: 'correct' - (0,-4) reflected over origin = (0,4)
 // 10: 'correct' - (-3,-1) → (3,1) → (5,1)
+// 11: 'correct' - (4,-5) → 90°CCW → (5,4) → reflect x-axis → (5,-4)
+// 12: 'correct' - (-6,2) → reflect y=x → (2,-6) → translate (-3,+1) → (-1,-5)
+// 13: 'correct' - Reverse: if P' is (7,-3) after y-axis reflection, P was (-7,-3)
+// 14: 'correct' - (0,5) rotated 90° CW using (y,-x) = (5,0)
+// 15: 'correct' - (2,-4) → reflect x → (2,4) → rotate 180° → (-2,-4) → +1 right → (-1,-4)
+// 16: 'correct' - (-3,3) → reflect y=x → (3,-3) which is in Quadrant IV
+// 17: 'correct' - Reverse: T'(1,3) came from T(-3,5) after +4 right, -2 down
+// 18: 'correct' - (5,5) on y=x stays at (5,5) when reflected over y=x
+// 19: 'correct' - (-2,6) rotated 270° CCW = 90° CW = (6,2)
+// 20: 'correct' - (4,1) → 90°CCW → (-1,4) → reflect y-axis → (1,4) → -2 down → (1,2)
 const independentAnswers = {
     1: 'correct',
     2: 'correct',
@@ -30,7 +40,17 @@ const independentAnswers = {
     7: 'correct',
     8: 'correct',
     9: 'correct',
-    10: 'correct'
+    10: 'correct',
+    11: 'correct',
+    12: 'correct',
+    13: 'correct',
+    14: 'correct',
+    15: 'correct',
+    16: 'correct',
+    17: 'correct',
+    18: 'correct',
+    19: 'correct',
+    20: 'correct'
 };
 
 // Problem descriptions for print results
@@ -44,7 +64,17 @@ const problemDescriptions = {
     7: "G(-1,4) rotated 90° CW about origin",
     8: "H(3,-2) reflected over x-axis, then translated 5 left",
     9: "J(0,-4) reflected over origin",
-    10: "K(-3,-1) rotated 180°, then translated 2 right"
+    10: "K(-3,-1) rotated 180°, then translated 2 right",
+    11: "L(4,-5) rotated 90° CCW, then reflected over x-axis",
+    12: "M(-6,2) reflected over y=x, then translated 3 left, 1 up",
+    13: "Find original P if P'(7,-3) after y-axis reflection",
+    14: "Q(0,5) rotated 90° CW about origin",
+    15: "R(2,-4) reflect x-axis, rotate 180°, translate 1 right",
+    16: "S(-3,3) reflected over y=x - find quadrant",
+    17: "Find original T if T'(1,3) after translate 4 right, 2 down",
+    18: "U(5,5) on line y=x, reflected over y=x",
+    19: "V(-2,6) rotated 270° CCW about origin",
+    20: "W(4,1) rotate 90° CCW, reflect y-axis, translate 2 down"
 };
 
 // Answer labels for printing
@@ -58,7 +88,17 @@ const answerLabels = {
     7: { correct: '(4, 1)', wrong1: '(-4, -1)', wrong2: '(-4, 1)' },
     8: { wrong1: '(8, 2)', wrong2: '(-2, -2)', correct: '(-2, 2)' },
     9: { correct: '(0, 4)', wrong1: '(4, 0)', wrong2: '(-4, 0)' },
-    10: { wrong1: '(1, 1)', correct: '(5, 1)', wrong2: '(3, -1)' }
+    10: { wrong1: '(1, 1)', correct: '(5, 1)', wrong2: '(3, -1)' },
+    11: { wrong1: '(5, 4)', correct: '(5, -4)', wrong2: '(-5, -4)' },
+    12: { wrong1: '(5, -5)', wrong2: '(-1, -7)', correct: '(-1, -5)' },
+    13: { correct: '(-7, -3)', wrong1: '(7, 3)', wrong2: '(-7, 3)' },
+    14: { correct: '(5, 0)', wrong1: '(-5, 0)', wrong2: '(0, -5)' },
+    15: { wrong1: '(-3, -4)', correct: '(-1, -4)', wrong2: '(3, 4)' },
+    16: { wrong1: 'Quadrant II', wrong2: 'Quadrant III', correct: 'Quadrant IV' },
+    17: { wrong1: '(5, 1)', correct: '(-3, 5)', wrong2: '(-3, 1)' },
+    18: { wrong1: '(-5, -5)', correct: '(5, 5)', wrong2: '(5, -5)' },
+    19: { wrong1: '(-6, -2)', correct: '(6, 2)', wrong2: '(-6, 2)' },
+    20: { wrong1: '(-1, 2)', wrong2: '(1, 4)', correct: '(1, 2)' }
 };
 
 // Track student answers for printing
@@ -351,7 +391,7 @@ function showFinalScore() {
 function updateFinalScores() {
     document.getElementById('finalIndScore').textContent = `${independentScore}/${totalIndependent}`;
     const overallScore = 4 + independentScore;
-    document.getElementById('overallScore').textContent = `${overallScore}/14`;
+    document.getElementById('overallScore').textContent = `${overallScore}/24`;
 }
 
 // ========== Print Functions ==========
@@ -387,9 +427,9 @@ function printResults() {
     }
 
     const overallScore = 4 + independentScore;
-    const percentage = Math.round((overallScore / 14) * 100);
+    const percentage = Math.round((overallScore / 24) * 100);
 
-    document.getElementById('printFinalScore').textContent = `${overallScore}/14`;
+    document.getElementById('printFinalScore').textContent = `${overallScore}/24`;
     document.getElementById('printPercentage').textContent = `${percentage}%`;
 
     document.body.classList.remove('printing-worksheet');
