@@ -327,11 +327,204 @@ function checkStep2Ex4(answer) {
     }
 }
 
+// ========== Exercise 5: 90° Clockwise Rotation ==========
+function checkStep1Ex5(answer) {
+    const result = document.getElementById('ex5-result1');
+    const step1 = document.getElementById('ex5-step1');
+    const step2 = document.getElementById('ex5-step2');
+
+    step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === '2') {
+        result.textContent = 'Correct! The new x is the old y, which is 2.';
+        result.className = 'result-badge correct';
+        step1.classList.add('completed');
+        step1.classList.remove('active');
+        step2.classList.remove('hidden');
+        step2.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'For (x, y) → (y, -x), the new x-coordinate equals the old y-coordinate.';
+        result.className = 'result-badge incorrect';
+        step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+function checkStep2Ex5(answer) {
+    const result = document.getElementById('ex5-result2');
+    const step2 = document.getElementById('ex5-step2');
+    const step3 = document.getElementById('ex5-step3');
+
+    step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'correct') {
+        result.textContent = 'Correct! (-3, 2) → (2, 3)';
+        result.className = 'result-badge correct';
+        step2.classList.add('completed');
+        step2.classList.remove('active');
+        step3.classList.remove('hidden');
+        step3.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Use (x,y) → (y, -x): (-3, 2) → (2, -(-3)) = (2, 3)';
+        result.className = 'result-badge incorrect';
+        step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+// ========== Exercise 6: 180° Rotation ==========
+function checkStep1Ex6(answer) {
+    const result = document.getElementById('ex6-result1');
+    const step1 = document.getElementById('ex6-step1');
+    const step2 = document.getElementById('ex6-step2');
+
+    step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === '-4') {
+        result.textContent = 'Correct! -x = -(4) = -4';
+        result.className = 'result-badge correct';
+        step1.classList.add('completed');
+        step1.classList.remove('active');
+        step2.classList.remove('hidden');
+        step2.classList.add('visible', 'active');
+    } else {
+        result.textContent = '-x means the negative of x. If x = 4, then -x = -4';
+        result.className = 'result-badge incorrect';
+        step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+function checkStep2Ex6(answer) {
+    const result = document.getElementById('ex6-result2');
+    const step2 = document.getElementById('ex6-step2');
+    const step3 = document.getElementById('ex6-step3');
+
+    step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'correct') {
+        result.textContent = 'Correct! (4, -1) → (-4, 1)';
+        result.className = 'result-badge correct';
+        step2.classList.add('completed');
+        step2.classList.remove('active');
+        step3.classList.remove('hidden');
+        step3.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Use (x,y) → (-x, -y): (4, -1) → (-4, -(-1)) = (-4, 1)';
+        result.className = 'result-badge incorrect';
+        step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+// ========== Exercise 7: Reverse Transformation ==========
+function checkStep1Ex7(answer) {
+    const result = document.getElementById('ex7-result1');
+    const step1 = document.getElementById('ex7-step1');
+    const step2 = document.getElementById('ex7-step2');
+
+    step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'subtract') {
+        result.textContent = 'Correct! To reverse "add 3", we subtract 3.';
+        result.className = 'result-badge correct';
+        step1.classList.add('completed');
+        step1.classList.remove('active');
+        step2.classList.remove('hidden');
+        step2.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'To undo an operation, do the opposite! Adding → Subtracting';
+        result.className = 'result-badge incorrect';
+        step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+function checkStep2Ex7(answer) {
+    const result = document.getElementById('ex7-result2');
+    const step2 = document.getElementById('ex7-step2');
+    const step3 = document.getElementById('ex7-step3');
+
+    step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'correct') {
+        result.textContent = 'Correct! Q\'(2, -1) → Q(2-3, -1+5) = Q(-1, 4)';
+        result.className = 'result-badge correct';
+        step2.classList.add('completed');
+        step2.classList.remove('active');
+        step3.classList.remove('hidden');
+        step3.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Reverse: subtract 3 from x (undo right), add 5 to y (undo down)';
+        result.className = 'result-badge incorrect';
+        step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+// ========== Exercise 8: Triple Transformation ==========
+function checkStep1Ex8(answer) {
+    const result = document.getElementById('ex8-result1');
+    const step1 = document.getElementById('ex8-step1');
+    const step2 = document.getElementById('ex8-step2');
+
+    step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'correct') {
+        result.textContent = 'Correct! (1, 3) → (-3, 1) using 90° CCW';
+        result.className = 'result-badge correct';
+        step1.classList.add('completed');
+        step1.classList.remove('active');
+        step2.classList.remove('hidden');
+        step2.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Use (x,y) → (-y, x): (1, 3) → (-3, 1)';
+        result.className = 'result-badge incorrect';
+        step1.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+function checkStep2Ex8(answer) {
+    const result = document.getElementById('ex8-result2');
+    const step2 = document.getElementById('ex8-step2');
+    const step3 = document.getElementById('ex8-step3');
+
+    step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'correct') {
+        result.textContent = 'Correct! (-3, 1) → (-3, -1) after x-axis reflection';
+        result.className = 'result-badge correct';
+        step2.classList.add('completed');
+        step2.classList.remove('active');
+        step3.classList.remove('hidden');
+        step3.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Reflect over x-axis: negate y. (-3, 1) → (-3, -1)';
+        result.className = 'result-badge incorrect';
+        step2.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
+function checkStep3Ex8(answer) {
+    const result = document.getElementById('ex8-result3');
+    const step3 = document.getElementById('ex8-step3');
+    const step4 = document.getElementById('ex8-step4');
+
+    step3.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+
+    if (answer === 'correct') {
+        result.textContent = 'Correct! (-3, -1) → (-1, -1) after translating 2 right';
+        result.className = 'result-badge correct';
+        step3.classList.add('completed');
+        step3.classList.remove('active');
+        step4.classList.remove('hidden');
+        step4.classList.add('visible', 'active');
+    } else {
+        result.textContent = 'Translate 2 right: add 2 to x. (-3+2, -1) = (-1, -1)';
+        result.className = 'result-badge incorrect';
+        step3.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = false);
+    }
+}
+
 // Complete exercise and move to next
 function completeExercise(exerciseNum) {
     exercisesCompleted++;
 
-    if (exerciseNum < 4) {
+    if (exerciseNum < 8) {
         document.getElementById(`exercise${exerciseNum}`).style.display = 'none';
         document.getElementById(`exercise${exerciseNum + 1}`).style.display = 'block';
     } else {
@@ -390,8 +583,8 @@ function showFinalScore() {
 
 function updateFinalScores() {
     document.getElementById('finalIndScore').textContent = `${independentScore}/${totalIndependent}`;
-    const overallScore = 4 + independentScore;
-    document.getElementById('overallScore').textContent = `${overallScore}/24`;
+    const overallScore = 8 + independentScore;
+    document.getElementById('overallScore').textContent = `${overallScore}/28`;
 }
 
 // ========== Print Functions ==========
@@ -426,10 +619,10 @@ function printResults() {
         resultsContainer.appendChild(div);
     }
 
-    const overallScore = 4 + independentScore;
-    const percentage = Math.round((overallScore / 24) * 100);
+    const overallScore = 8 + independentScore;
+    const percentage = Math.round((overallScore / 28) * 100);
 
-    document.getElementById('printFinalScore').textContent = `${overallScore}/24`;
+    document.getElementById('printFinalScore').textContent = `${overallScore}/28`;
     document.getElementById('printPercentage').textContent = `${percentage}%`;
 
     document.body.classList.remove('printing-worksheet');
@@ -456,12 +649,14 @@ function restartLesson() {
     });
 
     // Reset exercises
-    for (let i = 1; i <= 4; i++) {
+    for (let i = 1; i <= 8; i++) {
         const exercise = document.getElementById(`exercise${i}`);
-        exercise.style.display = i === 1 ? 'block' : 'none';
+        if (exercise) {
+            exercise.style.display = i === 1 ? 'block' : 'none';
+        }
 
-        // Reset steps
-        for (let j = 1; j <= 3; j++) {
+        // Reset steps (up to 4 steps for exercise 8)
+        for (let j = 1; j <= 4; j++) {
             const step = document.getElementById(`ex${i}-step${j}`);
             if (step) {
                 step.classList.remove('completed', 'active');
@@ -480,8 +675,10 @@ function restartLesson() {
         // Reset result badges
         const result1 = document.getElementById(`ex${i}-result1`);
         const result2 = document.getElementById(`ex${i}-result2`);
+        const result3 = document.getElementById(`ex${i}-result3`);
         if (result1) { result1.textContent = ''; result1.className = 'result-badge'; }
         if (result2) { result2.textContent = ''; result2.className = 'result-badge'; }
+        if (result3) { result3.textContent = ''; result3.className = 'result-badge'; }
     }
 
     // Reset independent practice

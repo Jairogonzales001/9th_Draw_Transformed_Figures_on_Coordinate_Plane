@@ -91,6 +91,57 @@
                             <p>(x, y) → (y, -x)</p>
                             <small>Swap and negate second</small>
                         </div>
+                        <div class="concept-item">
+                            <h4>Rotation 270° CCW</h4>
+                            <p>(x, y) → (y, -x)</p>
+                            <small>Same as 90° CW!</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Reflection over y = x</h4>
+                            <p>(x, y) → (y, x)</p>
+                            <small>Swap x and y</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Reflection over Origin</h4>
+                            <p>(x, y) → (-x, -y)</p>
+                            <small>Same as 180° rotation</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="key-concepts">
+                    <h3>Important Concepts for Problem Solving</h3>
+                    <div class="concept-grid">
+                        <div class="concept-item">
+                            <h4>Rotation Equivalents</h4>
+                            <p>270° CCW = 90° CW</p>
+                            <small>Rotating 270° one way is the same as 90° the other</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Reverse Transformations</h4>
+                            <p>To find original: reverse the operation</p>
+                            <small>If P' = (a, b), work backwards to find P</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Invariant Points</h4>
+                            <p>Points on the line of reflection don't move</p>
+                            <small>e.g., (5, 5) on y=x stays at (5, 5)</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Quadrant Review</h4>
+                            <p>I: (+,+), II: (-,+), III: (-,-), IV: (+,-)</p>
+                            <small>Know where transformed points land</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Multiple Transformations</h4>
+                            <p>Apply one transformation at a time, in order</p>
+                            <small>Can chain 2, 3, or more transformations</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Working Backwards</h4>
+                            <p>To undo translation (a, b): translate (-a, -b)</p>
+                            <small>To undo reflection: reflect again</small>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -144,7 +195,18 @@
                     <li>90° counterclockwise: (x, y) → (-y, x)</li>
                     <li>90° clockwise: (x, y) → (y, -x)</li>
                     <li>180° rotation: (x, y) → (-x, -y)</li>
+                    <li><strong>270° counterclockwise = 90° clockwise</strong>: (x, y) → (y, -x)</li>
                     <li>Rotations preserve shape and size</li>
+                </ul>
+            </div>
+
+            <div class="video-notes">
+                <h3>Advanced Problem-Solving Tips</h3>
+                <ul>
+                    <li><strong>Quadrant Identification:</strong> After transforming, check signs: (+,+) is Quadrant I, (-,+) is II, (-,-) is III, (+,-) is IV</li>
+                    <li><strong>Reverse/Inverse Problems:</strong> Given P', find P by reversing the transformation (reflection reverses itself, undo translation by opposite direction)</li>
+                    <li><strong>Invariant Points:</strong> Points ON the line of reflection stay in place (e.g., point (3,3) on y=x remains (3,3))</li>
+                    <li><strong>Triple Transformations:</strong> Apply each transformation step-by-step, in order given</li>
                 </ul>
             </div>
 
@@ -311,7 +373,168 @@
                         <p>Reflect over y-axis: negate x</p>
                         <p>Translate up 3: add 3 to y</p>
                     </div>
-                    <button class="btn btn-primary" onclick="completeExercise(4)">Complete Guided Practice</button>
+                    <button class="btn btn-primary" onclick="completeExercise(4)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 5: 90° Clockwise Rotation -->
+            <div class="exercise-container" id="exercise5" style="display: none;">
+                <h3>Exercise 5: Rotation 90° Clockwise</h3>
+                <div class="problem-statement">
+                    <p>Point N is at (-3, 2). Rotate point N 90° clockwise about the origin.</p>
+                    <p>Rule: (x, y) → (y, -x)</p>
+                </div>
+
+                <div class="step-container visible active" id="ex5-step1">
+                    <p class="step-question"><strong>Step 1:</strong> Using the rule (x, y) → (y, -x), the new x-coordinate is the old y. What is the new x?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex5('-3')">-3</button>
+                        <button class="choice-btn" onclick="checkStep1Ex5('2')">2</button>
+                    </div>
+                    <div class="result-badge" id="ex5-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex5-step2">
+                    <p class="step-question"><strong>Step 2:</strong> What are the coordinates of N' after 90° CW rotation?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex5('wrong1')">N'(-2, 3)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex5('correct')">N'(2, 3)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex5('wrong2')">N'(-2, -3)</button>
+                    </div>
+                    <div class="result-badge" id="ex5-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex5-step3">
+                    <div class="success-message">
+                        <p><strong>Perfect!</strong> N(-3, 2) → N'(2, 3)</p>
+                        <p>Using (x, y) → (y, -x): (-3, 2) → (2, -(-3)) = (2, 3)</p>
+                        <p><strong>Remember:</strong> 90° CW is the same as 270° CCW!</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(5)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 6: 180° Rotation -->
+            <div class="exercise-container" id="exercise6" style="display: none;">
+                <h3>Exercise 6: Rotation 180°</h3>
+                <div class="problem-statement">
+                    <p>Point P is at (4, -1). Rotate point P 180° about the origin.</p>
+                    <p>Rule: (x, y) → (-x, -y)</p>
+                </div>
+
+                <div class="step-container visible active" id="ex6-step1">
+                    <p class="step-question"><strong>Step 1:</strong> For 180° rotation, we negate both coordinates. What is -x when x = 4?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex6('4')">4</button>
+                        <button class="choice-btn" onclick="checkStep1Ex6('-4')">-4</button>
+                    </div>
+                    <div class="result-badge" id="ex6-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex6-step2">
+                    <p class="step-question"><strong>Step 2:</strong> What are the coordinates of P' after 180° rotation?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex6('wrong1')">P'(4, 1)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex6('correct')">P'(-4, 1)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex6('wrong2')">P'(-4, -1)</button>
+                    </div>
+                    <div class="result-badge" id="ex6-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex6-step3">
+                    <div class="success-message">
+                        <p><strong>Excellent!</strong> P(4, -1) → P'(-4, 1)</p>
+                        <p>Using (x, y) → (-x, -y): (4, -1) → (-4, 1)</p>
+                        <p><strong>Note:</strong> 180° rotation is the same as reflecting over the origin!</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(6)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 7: Reverse Transformation -->
+            <div class="exercise-container" id="exercise7" style="display: none;">
+                <h3>Exercise 7: Finding the Original Point (Reverse Transformation)</h3>
+                <div class="problem-statement">
+                    <p>A point was translated 3 units right and 5 units down. The result is Q'(2, -1).</p>
+                    <p>What were the original coordinates of Q?</p>
+                </div>
+
+                <div class="step-container visible active" id="ex7-step1">
+                    <p class="step-question"><strong>Step 1:</strong> To reverse "3 units right," we need to go 3 units left. What operation undoes adding 3 to x?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex7('add')">Add 3</button>
+                        <button class="choice-btn" onclick="checkStep1Ex7('subtract')">Subtract 3</button>
+                    </div>
+                    <div class="result-badge" id="ex7-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex7-step2">
+                    <p class="step-question"><strong>Step 2:</strong> Starting from Q'(2, -1), subtract 3 from x and add 5 to y. What is Q?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex7('wrong1')">Q(5, -6)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex7('correct')">Q(-1, 4)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex7('wrong2')">Q(-1, -6)</button>
+                    </div>
+                    <div class="result-badge" id="ex7-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex7-step3">
+                    <div class="success-message">
+                        <p><strong>Great work!</strong> Q(-1, 4) was the original point.</p>
+                        <p>Reverse: Q'(2, -1) → Q(2-3, -1+5) = Q(-1, 4)</p>
+                        <p><strong>Key:</strong> To find the original, do the opposite operations!</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(7)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 8: Triple Transformation -->
+            <div class="exercise-container" id="exercise8" style="display: none;">
+                <h3>Exercise 8: Triple Transformation Sequence</h3>
+                <div class="problem-statement">
+                    <p>Point R is at (1, 3). Apply these transformations in order:</p>
+                    <p>1. Rotate 90° CCW</p>
+                    <p>2. Reflect over the x-axis</p>
+                    <p>3. Translate 2 units right</p>
+                </div>
+
+                <div class="step-container visible active" id="ex8-step1">
+                    <p class="step-question"><strong>Step 1:</strong> Rotate R(1, 3) by 90° CCW. Using (x,y) → (-y, x), what is R'?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex8('wrong1')">R'(3, 1)</button>
+                        <button class="choice-btn" onclick="checkStep1Ex8('correct')">R'(-3, 1)</button>
+                        <button class="choice-btn" onclick="checkStep1Ex8('wrong2')">R'(1, -3)</button>
+                    </div>
+                    <div class="result-badge" id="ex8-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex8-step2">
+                    <p class="step-question"><strong>Step 2:</strong> Now reflect R'(-3, 1) over the x-axis. What is R''?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex8('wrong1')">R''(3, 1)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex8('correct')">R''(-3, -1)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex8('wrong2')">R''(-3, 1)</button>
+                    </div>
+                    <div class="result-badge" id="ex8-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex8-step3">
+                    <p class="step-question"><strong>Step 3:</strong> Finally, translate R''(-3, -1) by 2 units right. What is R'''?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep3Ex8('wrong1')">R'''(-5, -1)</button>
+                        <button class="choice-btn" onclick="checkStep3Ex8('correct')">R'''(-1, -1)</button>
+                        <button class="choice-btn" onclick="checkStep3Ex8('wrong2')">R'''(-3, 1)</button>
+                    </div>
+                    <div class="result-badge" id="ex8-result3"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex8-step4">
+                    <div class="success-message">
+                        <p><strong>Outstanding!</strong> Complete triple transformation:</p>
+                        <p>R(1, 3) → R'(-3, 1) → R''(-3, -1) → R'''(-1, -1)</p>
+                        <p><strong>Key:</strong> Apply each transformation one at a time, in order!</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(8)">Complete Guided Practice</button>
                 </div>
             </div>
 
@@ -580,7 +803,7 @@
                 <div class="final-results">
                     <div class="result-item">
                         <span>Guided Practice:</span>
-                        <span>4/4 Exercises</span>
+                        <span>8/8 Exercises</span>
                     </div>
                     <div class="result-item">
                         <span>Independent Practice:</span>
@@ -588,7 +811,7 @@
                     </div>
                     <div class="result-item total">
                         <span>Overall Score:</span>
-                        <span id="overallScore">0/24</span>
+                        <span id="overallScore">0/28</span>
                     </div>
                 </div>
 
@@ -598,10 +821,15 @@
                         <li>Translation: (x, y) → (x + a, y + b)</li>
                         <li>Reflection over x-axis: (x, y) → (x, -y)</li>
                         <li>Reflection over y-axis: (x, y) → (-x, y)</li>
+                        <li>Reflection over y = x: (x, y) → (y, x)</li>
+                        <li>Reflection over origin: (x, y) → (-x, -y)</li>
                         <li>Rotation 90° CCW: (x, y) → (-y, x)</li>
                         <li>Rotation 90° CW: (x, y) → (y, -x)</li>
                         <li>Rotation 180°: (x, y) → (-x, -y)</li>
-                        <li>Reflection over y = x: (x, y) → (y, x)</li>
+                        <li>Rotation 270° CCW = 90° CW: (x, y) → (y, -x)</li>
+                        <li>Points on a reflection line don't move (invariant)</li>
+                        <li>To find the original point, reverse the transformation</li>
+                        <li>Quadrants: I (+,+), II (-,+), III (-,-), IV (+,-)</li>
                     </ul>
                 </div>
             </div>
